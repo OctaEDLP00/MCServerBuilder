@@ -1,0 +1,128 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:MCServerBuilder.ViewModels"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+    x:Class="MCServerBuilder.Views.MainWindow"
+    x:DataType="vm:MainWindowViewModel"
+    Icon="/Assets/avalonia-logo.ico"
+    Title="Minecraft Server Builder"
+    Background="#1E1E1E"
+    Foreground="White">
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="#3C3C3C"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="Background" Value="#2D2D2D"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#2D2D2D"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="CheckBox">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="NumericUpDown">
+            <Setter Property="Background" Value="#2D2D2D"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </Window.Styles>
+    <Grid RowDefinitions="Auto,*" Margin="20">
+        <TabControl Grid.Row="0" Margin="0,0,0,10">
+            <TabItem Header="Configuración Básica">
+                <StackPanel Spacing="10" Margin="0,10,0,0">
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,10">
+                        <TextBlock Text="Versión:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Column="1" Margin="10,0" ItemsSource="{Binding AvailableVersions}" SelectedItem="{Binding SelectedVersion}" MinWidth="300"/>
+                        <Button Grid.Column="2" Command="{Binding RefreshVersionsCommand}" Content="Actualizar"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <TextBlock Text="Ubicación:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Column="1" Margin="10,0" Text="{Binding ServerPath}" IsReadOnly="True"/>
+                        <Button Grid.Column="2" Command="{Binding SelectFolderCommand}" Content="Examinar..."/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Text="Nombre de la Carpeta:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Column="1" Margin="10,0,0,0" Text="{Binding Server.FolderName}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Text="RAM:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Column="1" Margin="10,0,0,0" SelectedItem="{Binding RamAmount}">
+                            <ComboBoxItem Content="2G"/>
+                            <ComboBoxItem Content="4G"/>
+                            <ComboBoxItem Content="6G"/>
+                            <ComboBoxItem Content="8G"/>
+                            <ComboBoxItem Content="16G"/>
+                        </ComboBox>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <CheckBox Content="Habilitar Plugins" IsChecked="{Binding EnablePlugins}"/>
+                        <CheckBox Content="Habilitar Mods" IsChecked="{Binding EnableMods}"/>
+                    </StackPanel>
+                    <CheckBox Content="Acepto el EULA de Minecraft" IsChecked="{Binding AcceptEula}"/>
+                    <CheckBox Content="Mostrar Snapshots" IsChecked="{Binding ShowSnapshots}"/>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Propiedades Avanzadas">
+                <StackPanel Spacing="10" Margin="0,10,0,0">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Text="Nombre del Servidor:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Column="1" Margin="10,0,0,0" Text="{Binding Server.ServerName}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Text="MOTD:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Column="1" Margin="10,0,0,0" Text="{Binding Server.Motd}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Text="Puerto:" VerticalAlignment="Center"/>
+                        <NumericUpDown Grid.Column="1" Margin="10,0,0,0" Value="{Binding Server.Port}" Minimum="1025" Maximum="65535"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Text="Máx. Jugadores:" VerticalAlignment="Center"/>
+                        <NumericUpDown Grid.Column="1" Margin="10,0,0,0" Value="{Binding Server.MaxPlayers}" Minimum="1" Maximum="100"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Text="Dificultad:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Column="1" Margin="10,0,0,0" SelectedItem="{Binding Server.Difficulty}" SelectedIndex="2">
+                            <ComboBoxItem Content="peaceful"/>
+                            <ComboBoxItem Content="easy"/>
+                            <ComboBoxItem Content="normal"/>
+                            <ComboBoxItem Content="hard"/>
+                        </ComboBox>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Text="Modo de Juego:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Column="1" Margin="10,0,0,0" SelectedItem="{Binding Server.GameMode}" SelectedIndex="0">
+                            <ComboBoxItem Content="survival"/>
+                            <ComboBoxItem Content="creative"/>
+                            <ComboBoxItem Content="adventure"/>
+                            <ComboBoxItem Content="spectator"/>
+                        </ComboBox>
+                    </Grid>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+        <Grid Grid.Row="1" RowDefinitions="*,Auto">
+            <Border Grid.Row="0" Background="#2D2D2D" BorderBrush="#3C3C3C" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,10">
+                <ScrollViewer>
+                    <TextBlock Text="{Binding ServerOutput}" TextWrapping="Wrap"/>
+                </ScrollViewer>
+            </Border>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                <Button Command="{Binding CreateServerCommand}" Content="Crear Servidor" IsEnabled="{Binding !IsStarting}"/>
+                <Button Command="{Binding StartServerCommand}" Content="Iniciar" IsEnabled="{Binding !Server.IsRunning}"/>
+                <Button Command="{Binding StopServerCommand}" Content="Detener" IsEnabled="{Binding Server.IsRunning}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
